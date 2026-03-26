@@ -1,0 +1,59 @@
+.slides-container {
+  display: flex;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+}
+
+.slides-track {
+  display: flex;
+  transition: transform 0.6s cubic-bezier(0.25, 0.1, 0.25, 1);
+  will-change: transform;
+}
+
+section {
+  min-width: 100vw;
+  height: 100vh;
+  position: relative;
+  overflow: hidden;
+}
+
+/* Navigation dots */
+.dot {
+  transition: opacity 0.3s, transform 0.3s;
+  cursor: pointer;
+}
+.dot.active {
+  opacity: 1;
+  transform: scale(1.4);
+}
+
+/* Tags */
+.tag {
+  display: inline-block;
+  padding: 4px 16px;
+  border-radius: 999px;
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+}
+
+/* Bullet lists with lego-coloured square markers */
+.bullet-list li {
+  position: relative;
+  padding-left: 1.5rem;
+}
+.bullet-list li::before {
+  content: '';
+  position: absolute;
+  left: 0;
+  top: 0.55em;
+  width: 10px;
+  height: 10px;
+  border-radius: 3px;
+}
+.bullet-red li::before    { background: #D11013; }
+.bullet-yellow li::before { background: #F5C518; }
+.bullet-blue li::before   { background: #006CB7; }
+.bullet-green li::before  { background: #00852B; }

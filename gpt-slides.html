@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Presentation</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script>
+tailwind.config = {
+  theme: {
+    extend: {
+      colors: {
+        lego: {
+          red: '#D11013',
+          yellow: '#F5C518',
+          blue: '#006CB7',
+          green: '#00852B',
+          dark: '#1A1A1A',
+        }
+      },
+      fontFamily: {
+        display: ['"Nunito"', 'sans-serif'],
+      }
+    }
+  }
+}
+</script>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="slides.css">
+</head>
+
+<body class="bg-lego-dark text-white font-display overflow-hidden">
+
+<!-- Clock -->
+<div id="timer" class="fixed bottom-5 right-5 text-sm opacity-50 z-10 font-mono"></div>
+
+<!-- Progress dots -->
+<div id="dots" class="fixed bottom-6 left-1/2 transform -translate-x-1/2 flex space-x-4 z-10"></div>
+
+<!-- Slides -->
+<div class="slides-container">
+<div class="slides-track" id="slidesTrack">
+
+  <!-- SLIDE 1 — Welcome -->
+  <section class="flex items-center justify-center"
+           style="background: linear-gradient(135deg, #1A1A1A 0%, #2a2a2a 100%);">
+    <div class="absolute top-12 left-16 w-20 h-10 bg-lego-red rounded-lg opacity-80"></div>
+    <div class="absolute top-28 left-24 w-14 h-10 bg-lego-yellow rounded-lg opacity-60"></div>
+    <div class="absolute bottom-20 right-20 w-16 h-10 bg-lego-blue rounded-lg opacity-70"></div>
+    <div class="absolute bottom-36 right-12 w-12 h-10 bg-lego-green rounded-lg opacity-50"></div>
+    <div class="text-center">
+      <span class="tag bg-lego-yellow text-lego-dark mb-6">Let's Build Something</span>
+      <h1 class="text-7xl font-black mt-6 mb-4">Welcome 👋</h1>
+      <p class="text-xl opacity-60">Click anywhere or use arrow keys to navigate</p>
+    </div>
+  </section>
+
+  <!-- SLIDE 2 — Big Idea -->
+  <section class="flex items-center justify-center"
+           style="background: linear-gradient(135deg, #1A1A1A 0%, #0d2240 100%);">
+    <div class="absolute top-10 right-16 w-24 h-10 bg-lego-blue rounded-lg opacity-30"></div>
+    <div class="absolute bottom-16 left-10 w-20 h-10 bg-lego-red rounded-lg opacity-20"></div>
+    <div class="text-center max-w-3xl px-8">
+      <span class="tag bg-lego-blue text-white mb-6">Core Concept</span>
+      <h1 class="text-6xl font-black mt-6 mb-4">Big Idea</h1>
+      <p class="text-2xl opacity-70 mb-8">Keep it minimal and bold</p>
+      <ul class="bullet-list bullet-blue text-left inline-block space-y-3 text-lg opacity-80">
+        <li>One idea per slide — let it breathe</li>
+        <li>Visuals over walls of text</li>
+        <li>Ship fast, iterate in the open</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SLIDE 3 — How This Was Made -->
+  <section class="flex items-center justify-center"
+           style="background: linear-gradient(135deg, #1A1A1A 0%, #2d1a00 100%);">
+    <div class="absolute top-14 left-20 w-16 h-10 bg-lego-yellow rounded-lg opacity-40"></div>
+    <div class="absolute bottom-24 right-16 w-20 h-10 bg-lego-green rounded-lg opacity-30"></div>
+    <div class="text-center max-w-3xl px-8">
+      <span class="tag bg-lego-yellow text-lego-dark mb-6">Behind the Scenes</span>
+      <h1 class="text-5xl font-black mt-6 mb-4">How This Was Made</h1>
+      <p class="text-xl opacity-70 mb-8 leading-relaxed">
+        Started as a
+        <a href="https://chatgpt.com/share/e/69c4fa68-1844-8007-b69d-9ebf2870ef07"
+           target="_blank"
+           class="underline text-lego-yellow hover:opacity-80">conversation with ChatGPT</a>,
+        then refined with Claude Code.
+      </p>
+      <ul class="bullet-list bullet-yellow text-left inline-block space-y-3 text-lg opacity-80">
+        <li>Prompt to prototype in minutes</li>
+        <li>Iterate with a second AI for polish</li>
+        <li>Zero frameworks — just HTML + Tailwind</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- SLIDE 4 — Celebrate -->
+  <section id="confettiSlide" class="flex items-center justify-center"
+           style="background: linear-gradient(135deg, #1A1A1A 0%, #3b0a0a 100%);">
+    <div class="absolute top-10 left-14 w-14 h-10 bg-lego-green rounded-lg opacity-30"></div>
+    <div class="absolute top-24 right-20 w-18 h-10 bg-lego-yellow rounded-lg opacity-25"></div>
+    <div class="text-center max-w-3xl px-8">
+      <span class="tag bg-lego-red text-white mb-6">Takeaway</span>
+      <h1 class="text-6xl font-black mt-6 mb-4">Celebrate 🎉</h1>
+      <p class="text-xl opacity-70 mb-8">The best demos end with a bang</p>
+      <button onclick="launchConfetti()"
+              class="bg-lego-red hover:bg-red-700 text-white px-8 py-4 rounded-xl text-lg font-bold
+                     transition-colors shadow-lg shadow-lego-red/30">
+        Trigger Confetti
+      </button>
+    </div>
+  </section>
+
+  <!-- SLIDE 5 — IRN-BRU -->
+  <section class="flex items-center justify-center"
+           style="background: linear-gradient(135deg, #1A1A1A 0%, #2a2a2a 100%);">
+    <div class="absolute top-12 right-14 w-16 h-10 bg-lego-green rounded-lg opacity-25"></div>
+    <div class="absolute bottom-20 left-16 w-14 h-10 bg-lego-yellow rounded-lg opacity-20"></div>
+    <div class="text-center px-8">
+      <span class="tag bg-lego-green text-white mb-6">One More Thing</span>
+      <img src="bru-beach.png" alt="IRN-BRU on the beach"
+           class="rounded-2xl shadow-2xl mb-8 max-h-[45vh] object-contain mx-auto
+                  ring-4 ring-lego-yellow/30 mt-6" />
+      <h1 class="text-4xl font-black mb-3">The Good Life</h1>
+      <p class="text-lg opacity-70">Sun, sand, and Scotland's finest. Priorities sorted.</p>
+    </div>
+  </section>
+
+</div>
+</div>
+
+<script src="slides.js"></script>
+
+</body>
+</html>
